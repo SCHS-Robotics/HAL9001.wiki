@@ -30,7 +30,8 @@ repositories {
 ```gradle 
 implementation 'org.hal9001:hal9001:x.x.x' 
 ```
-Where the x.x.x is the version number of HAL9001 that you are using (check releases).
+Where the x.x.x is the version number of HAL9001 that you are using (check releases page of this repository).
+
 8. Plug your robot controller phone into the computer and swipe down, then click where it says "USB for charging" and change it to File Transfers.
 9. Download the latest .so file from the [HAL9001-OpenCV-Repackaged repository](https://github.com/SCHS-Robotics/HAL9001-OpenCV-Repackaged) (check the releases section of that repository).
 10. Open file explorer (or finder for mac people) and navigate to the phone. It should show up just like a USB drive.
