@@ -5,7 +5,7 @@
 1. Download the [ftc app](https://github.com/FIRST-Tech-Challenge/SkyStone).
 2. Open Android Studio.
 3. If there are no projects already open, click import project, otherwise, click file, import project.
-4. Download/Install/Update anything tha t android studio tells you to.
+4. Download/Install/Update anything that android studio tells you to.
 5. Go to your project's build.common.gradle file and change this code block at the bottom:
 ```gradle
 repositories {   
@@ -32,7 +32,10 @@ implementation 'org.hal9001:hal9001:x.x.x'
 ```
 Where the x.x.x is the version number of HAL9001 that you are using (check releases).
 8. Plug your robot controller phone into the computer and swipe down, then click where it says "USB for charging" and change it to File Transfers.
-9. Copy paste the latest .so file from the
+9. Download the latest .so file from the [HAL9001-OpenCV-Repackaged repository](https://github.com/SCHS-Robotics/HAL9001-OpenCV-Repackaged) (check the releases section of that repository).
+10. Open file explorer (or finder for mac people) and navigate to the phone. It should show up just like a USB drive.
+11. Copy paste the .so file into the FIRST folder on the phone's internal storage.
+12. Celebrate, you're done!
 
 # How to Install Floobits (Optional)
 1. Click file, settings, plugins
@@ -43,11 +46,10 @@ Where the x.x.x is the version number of HAL9001 that you are using (check relea
 # How to Integrate With Floobits (Optional)
 ## Creating the Repository
 1. Setup the repository (see steps above)
-2. In Android Studio, go to project view, then delete the .floo file (To enter project view click the icon on the top left that says Android and change it to project)
-3. Click tools, floobits, share project publicly.
-4. Enter a name for the floobits project and sign into your account if you are not already signed in.
-5. Click upload entire project.
-6. Go to [floobits](https://floobits.com) and set permissions for your new project.
+2. Click tools, floobits, share project publicly.
+3. Enter a name for the floobits project and sign into your account if you are not already signed in.
+4. Click upload entire project.
+5. Go to [floobits](https://floobits.com) and set permissions for your new project.
 ## Joining the floobits project.
 1. Install floobits (See install floobits section)
 2. Make sure you are logged into your floobits account.
