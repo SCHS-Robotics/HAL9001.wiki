@@ -1,10 +1,38 @@
 # How to download
 ## Install Android Studio (Click Image)
 [![](https://www.androidpolice.com/wp-content/themes/ap2/ap_resize/ap_resize.php?src=https%3A%2F%2Fwww.androidpolice.com%2Fwp-content%2Fuploads%2F2017%2F05%2Fnexus2cee_Android-Studio-3.0-hero_thumb.png&w=728)](https://developer.android.com/studio)
-##Add HAL9001 to your ftc app project
-1. Download the [ftc app](https://github.com/FIRST-Tech-Challenge/SkyStone)
-2. Open Android Studio
+## Add HAL9001 to your ftc app project
+1. Download the [ftc app](https://github.com/FIRST-Tech-Challenge/SkyStone).
+2. Open Android Studio.
 3. If there are no projects already open, click import project, otherwise, click file, import project.
+4. Download/Install/Update anything tha t android studio tells you to.
+5. Go to your project's build.common.gradle file and change this code block at the bottom:
+```gradle
+repositories {   
+    flatDir {       
+        dirs rootProject.file('libs')   
+    }
+}
+```
+to this:
+```gradle
+repositories {
+    flatDir {
+        dirs rootProject.file('libs')
+    }
+    maven {
+        url "https://dl.bintray.com/hal9001/HAL9001/"
+    }
+}
+```
+6. Right click on teamcode, then click open module settings. Set the source compatibility to java 1.8 (1.7 support is still in the works)
+7. Go to your teamcode's build.gradle file and add this line to the end: 
+```gradle 
+implementation 'org.hal9001:hal9001:x.x.x' 
+```
+Where the x.x.x is the version number of HAL9001 that you are using (check releases).
+8. Plug your robot controller phone into the computer and swipe down, then click where it says "USB for charging" and change it to File Transfers.
+9. Copy paste the latest .so file from the
 
 # How to Install Floobits (Optional)
 1. Click file, settings, plugins
