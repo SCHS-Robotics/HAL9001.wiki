@@ -20,9 +20,7 @@ repositories {
     flatDir {
         dirs rootProject.file('libs')
     }
-    maven {
-        url "https://dl.bintray.com/hal9001/HAL9001/"
-    }
+    jcenter()
 }
 ```
 6. Right click on teamcode, then click open module settings. Set the source compatibility to java 1.8 (1.7 support is still in the works)
