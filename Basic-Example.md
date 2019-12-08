@@ -104,3 +104,43 @@ There is one optional method in subsystem that we won't be covering in detail. T
 ### How to Program the Subsystem
 In order to program the subsystem, adopt a mindset of telling the subsystem how to do something, and then when to do it. For example, if I wanted to make the robot drive in a certain direction on start, I would write a drive() function that tells it how to drive, then use that function in the start() function. This will help a LOT for writing autonomous programs.
 
+Here is an example of this type of programming style:
+```java
+public class MySubSystem extends SubSystem {
+
+    public MySubSystem(Robot robot) {
+        super(robot);
+    }
+
+    @Override
+    public void init() throws InterruptedException {
+
+    }
+
+    @Override
+    public void init_loop() throws InterruptedException {
+
+    }
+
+    @Override
+    public void start() throws InterruptedException {
+    
+    }
+
+    @Override
+    public void handle() throws InterruptedException {
+        //This is where we tell the robot WHEN to do this task. Here we are taking the input of the gamepad and plugging it into the function. If this was a driving function, it would drive the robot at the power provided by the gamepad. There is a much better way to access the gamepad controls, but this will be covered in a later tutorial.
+        doThisCoolThing(robot.gamepad1.left_stick_x);
+    }
+
+    @Override
+    public void stop() throws InterruptedException {
+
+    }
+
+    public void doThisCoolThing(double parameter) {
+        //Put code to define HOW to do this cool thing here. If this was a driving function, for example, you would have the robot drive at the specified power (double parameter).
+    }
+}
+```
+
