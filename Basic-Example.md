@@ -144,3 +144,27 @@ public class MySubSystem extends SubSystem {
 }
 ```
 
+## Making a robot
+The next step in creating a HAL program is to make a robot. We start this the same way as we did the subsystem, by creating a new java class in the teamcode. In this example, I will call it MyRobot.java.
+```java
+public class MyRobot {
+
+}
+```
+We now need to tell HAL that MyRobot is a type of Robot. Just like when we made our subsystem, we used the "extends" keyword to accomplish this, making MyRobot extend Robot.
+```java
+public class MyRobot extends Robot {
+
+}
+```
+Unlike in subsystem, however, MyRobot does not need to override a huge number of methods. All it needs is a constructor.
+```java
+public class MyRobot extends Robot {
+    public MyRobot(OpMode opMode) {
+        super(opMode);
+    }
+}
+```
+Notice that the robot's constructor takes an OpMode as input. This opmode is the program the robot will run. Don't worry too much about how we actually GET the opmode, that part will come later. The ```super(opMode);``` line then takes the OpMode and passes it to the overall Robot class, where it does magic things with it behind the scenes. ```super(opMode);``` should always be in your robot's constructor.
+
+Now that we have a robot class, we need to fill it with subsystems. Think of the robot as a code
