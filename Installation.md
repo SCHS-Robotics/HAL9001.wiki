@@ -23,7 +23,7 @@ repositories {
     jcenter()
 }
 ```
-6. Right click on teamcode, then click open module settings. Set the source compatibility to java 1.8 (1.7 support is still in the works)
+6. Ok this part is actually **optional** but is highly encouraged if your phones can support it. Right click on teamcode, then click open module settings. Set the source compatibility to java 1.8. HAL has java 1.7 support, but java 1.8 has things like lambdas that can make your life a lot easier when using some advanced HAL features.
 7. Go to your teamcode's build.release.gradle file and add this line to the end: 
 ```gradle 
 implementation 'org.hal9001:hal9001:x.x.x' 
