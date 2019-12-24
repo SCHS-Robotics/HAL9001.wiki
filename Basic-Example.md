@@ -167,4 +167,230 @@ public class MyRobot extends Robot {
 ```
 Notice that the robot's constructor takes an OpMode as input. This opmode is the program the robot will run. Don't worry too much about how we actually GET the opmode, that part will come later. The ```super(opMode);``` line then takes the OpMode and passes it to the overall Robot class, where it does magic things with it behind the scenes. ```super(opMode);``` should always be in your robot's constructor.
 
-Now that we have a robot class, we need to fill it with subsystems. Think of the robot as a code
+Now that we have a robot class, we need to fill it with subsystems. Think of the robot as a code version of your physical robot. You need to fill it with all the subsystems it will use in the competition: A drivetrain, an intake, ect.
+
+So, lets add our subsystem to the robot.
+
+First, you define the subsystem as a public field right above the robot's constructor, like this:
+```java
+public class MyRobot extends Robot {
+    public MySubSystem mySubSystem;
+    public MyRobot(OpMode opMode) {
+        super(opMode);
+    }
+}
+```
+Note that we haven't actually set the subsystem equal to anything yet, we are just telling the robot that it exists. Now, in the constructor, we have to actually create the subsystem.
+```java
+public class MyRobot extends Robot {
+    public MySubSystem mySubSystem;
+    public MyRobot(OpMode opMode) {
+        super(opMode);
+        mySubSystem = new MySubSystem(this);
+    }
+}
+```
+Here we create a new instance of MySubSystem. This is what the "new" keyword does, it is telling the computer to create a new version of that subsystem. MySubSystem's constructor takes only one parameter, the robot using the subsystem (go look back at the code for MySubSystem to confirm this!). Because THIS robot is using the subsystem, not any random robot, we give MySubSystem the "this" keyword to tell it that MyRobot is the robot using it.
+
+Finally, we have to register the subsystem with the robot's internal wizardry. Note that this will be done automatically in future version. To do this, we just call ```putSubSystem```, which PUTS a SUBSYSTEM into the robot. It takes two parameters: a string which is the name of the subsystem, and the subsystem itself. The name is 100% useless, so don't worry about what you call it as long as two subsystems have different names.
+```java
+public class MyRobot extends Robot {
+    public MySubSystem mySubSystem;
+    public MyRobot(OpMode opMode) {
+        super(opMode);
+        mySubSystem = new MySubSystem(this);
+        putSubSystem("Useless Name", mySubSystem);
+    }
+}
+```
+Congratulations! You have made a robot with one subsystem! To add more subsystems, simply repeat the process of defining a subsystem, creating it with the "new" keyword, and putting it into the robot's wizardry basket of doom! You are now ready to create your first HAL programs!
+## Creating your First HAL Teleop Program
+Now, if you have been reading for this long, you might predict that the first step in creating a teleop program is to make a new java class in the teamcode folder... and you would be right! I will be calling this class MyHALTeleop.java, because I am much creative :).
+```java
+public class MyHALTeleop {
+
+}
+```
+And just like the previous two tutorials, you need to make it extend something. In this case, because it is a type of teleop program, it should extend BaseTeleop.
+```java
+public class MyHALTeleop extends BaseTeleop {
+    
+}
+```
+Now the next step is to override a method called buildRobot(). This method sets up your robot at the beginning of the program so all the subsystems can be run behind the scenes. Instead of typing this out, you can right click where you want it, click generate, then click "Override Methods". There should be one called buildRobot than you can double click on to auto-create it. Your program will then look like this:
+```java
+public class MyHALTeleop extends BaseTeleop {
+    @Override
+    public Robot buildRobot() {
+        
+    }
+}
+```
+Now, obviously, we want buildRobot() to actually build our robot, so we start by defining a Robot variable above buildRobot(). Because we are going to use MyRobot (the robot we created previously) in this program, it will be a variable of type MyRobot.
+```java
+public class MyHALTeleop extends BaseTeleop {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        
+    }
+}
+```
+It doesn't have to be a private variable, I just decided to do that for fun. Next, we want to create our robot and give it back to HAL to run in the program. We do this in a similar way to creating subsystems: using the "new" keyword.
+```java
+public class MyHALTeleop extends BaseTeleop {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+}
+```
+MyRobot takes "this" as input because the program the robot will run is THIS program that the robot is currently in. We then return the robot from buildRobot(), giving it to the internal HAL code to get it to run all our programs.
+
+Finally, we have to add the finishing touch to our program, an @Teleop annotation. This tells the FTC app to put this program on the phone. It takes two parameters, a name and a group. **The name you put in the annotation is the name that shows up on the phone, not the class name!** If your program is missing, chances are you forgot to put the @Teleop annotation on top of the class. The group parameter is optional, and is used only for organizing your opmodes. You don't have to put it. Our program then becomes:
+```java
+@Teleop(name = "MyHalTeleop", group = "Example Programs")
+public class MyHALTeleop extends BaseTeleop {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+}
+```
+At this point, your teleop program is done. Forever. That's right, completely done. The init(), init_loop(), start(), handle(), and stop() methods in every subsystem will be run automatically, and so whenever you add another subsystem to your robot it will reflect that in your teleop program.
+
+### Optional Methods
+If you want to add special functionality, however, you can optionally override some extra methods that get run automatically at different points in the program in addition to the subsystem program:
+
+```onInit()``` runs whatever code it contains once when you press the init button.
+
+```onInitLoop()``` runs whatever code it contains over and over after you press the init button.
+
+```onStart()``` runs once when you press the start button.
+
+```onUpdate()``` runs over and over after you press the start button.
+
+```onStop()``` runs on stop.
+
+The full program, with all optional methods overridden, looks like this:
+```java
+@Teleop(name = "MyHalTeleop", group = "Example Programs")
+public class MyHALTeleop extends BaseTeleop {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+
+    @Override
+    protected void onInit() {
+
+    }
+
+    @Override
+    protected void onInitLoop() {
+
+    }
+
+    @Override
+    protected void onStart() {
+        
+    }
+
+    @Override
+    protected void onUpdate() {
+       
+    }
+
+    @Override
+    protected void onStop() {
+
+    }
+}
+```
+## Creating your First HAL Autonomous Program
+The process for making a HAL Autonomous program is very similar to that of a HAL Teleop program, but there are a few major differences.
+
+First, the program extends BaseAutonomous instead of BaseTeleop, as it is an autonomous program
+```java
+public class MyHALAutonomous extends BaseAutonomous {
+
+}
+```
+Second, it is required to override and use not just buildRobot(), but also another method called main().
+```java
+public class MyHALAutonomous extends BaseAutonomous {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+
+    @Override
+    public void main() {
+        
+    }
+}
+```
+Autonomous programs run each subsystem's init(), init_loop(), start(), and stop() functions automatically, but runs whatever code happens to be in main() after you press start instead of handle(). Because of this, autonomous programs also do not have optional methods for onUpdate() and onStart(), as both of those methods involve code that runs during main().
+
+Finally, because it is an autonomous program, it uses @Autonomous instead of @Teleop as an annotation.
+```java
+@Autonomous(name = "MyHalAuto", group = "Example Programs")
+public class MyHALAutonomous extends BaseAutonomous {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+
+    @Override
+    public void main() {
+        
+    }
+}
+```
+When programming an autonomous program, you use the robot to access your subsystem's functions directly. Here is an example using the robot we created previously.
+```java
+@Autonomous(name = "MyHalAuto", group = "Example Programs")
+public class MyHALAutonomous extends BaseAutonomous {
+
+    private MyRobot robot;
+    
+    @Override
+    public Robot buildRobot() {
+        robot = new MyRobot(this);
+        return robot;
+    }
+
+    @Override
+    public void main() {
+        while(opModeIsActive()) {
+            //This is why you design functions inside of subsystems that do what you want (or at least its one of the reasons)
+            robot.mySubSystem.doThisCoolThing(9001); 
+        }
+    }
+}
+```
+Notice that we are **using the function we created in our subsystem to tell that subsystem HOW to do that cool thing.** This is part of the reason why it is important to follow the subsystem design flow, creating functions that tell it how to do something and then using those functions to tell it when to do something.
+
+You have now written both a teleop and autonomous program in HAL, congratulations!!!! If you want to keep going, the next tutorial you should look at is "common HAL features and their uses" (to be completed soon, sorry!).
