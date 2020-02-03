@@ -99,7 +99,7 @@ Handle is a bit of a weird function. While every other function gets run in both
 Stop runs when you stop the program. You would put cleanup code here in case you wanted to be extra sure that no still-running code causes problems when you stop the robot.
 
 #### Optional Methods (initVars())
-There is one optional method in subsystem that we won't be covering in detail. The function initVars(), which can be overriden if desired, runs whenever a new instance of the subsystem is created, and is used to set up and initialize all the variables necessary for the subsystem's operation. This is only really useful if you have multiple constructors (so you can create your subsystem in different ways) because it will always run regardless of which constructor is used.
+There is one optional method in subsystem that we won't be covering in detail. The function initVars(), which can be overridden if desired, runs whenever a new instance of the subsystem is created, and is used to set up and initialize all the variables necessary for the subsystem's operation. This is only really useful if you have multiple constructors (so you can create your subsystem in different ways) because it will always run regardless of which constructor is used.
 
 ### How to Program the Subsystem
 In order to program the subsystem, adopt a mindset of telling the subsystem how to do something, and then when to do it. For example, if I wanted to make the robot drive in a certain direction on start, I would write a drive() function that tells it how to drive, then use that function in the start() function. This will help a LOT for writing autonomous programs.
