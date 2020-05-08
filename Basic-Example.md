@@ -25,27 +25,27 @@ Now, after doing that you may have noticed a red line was created under the `pub
 ```java
 public class MySubSystem extends SubSystem {
     @Override
-    public void init() throws InterruptedException {
+    public void init() {
 
     }
 
     @Override
-    public void init_loop() throws InterruptedException {
+    public void init_loop() {
 
     }
 
     @Override
-    public void start() throws InterruptedException {
+    public void start() {
 
     }
 
     @Override
-    public void handle() throws InterruptedException {
+    public void handle() {
 
     }
 
     @Override
-    public void stop() throws InterruptedException {
+    public void stop() {
 
     }
 }
@@ -59,27 +59,27 @@ public class MySubSystem extends SubSystem {
     }
 
     @Override
-    public void init() throws InterruptedException {
+    public void init() {
 
     }
 
     @Override
-    public void init_loop() throws InterruptedException {
+    public void init_loop() {
 
     }
 
     @Override
-    public void start() throws InterruptedException {
+    public void start() {
 
     }
 
     @Override
-    public void handle() throws InterruptedException {
+    public void handle() {
 
     }
 
     @Override
-    public void stop() throws InterruptedException {
+    public void stop() {
 
     }
 }
@@ -113,28 +113,28 @@ public class MySubSystem extends SubSystem {
     }
 
     @Override
-    public void init() throws InterruptedException {
+    public void init() {
 
     }
 
     @Override
-    public void init_loop() throws InterruptedException {
+    public void init_loop() {
 
     }
 
     @Override
-    public void start() throws InterruptedException {
+    public void start() {
     
     }
 
     @Override
-    public void handle() throws InterruptedException {
+    public void handle() {
         //This is where we tell the robot WHEN to do this task. Here we are taking the input of the gamepad and plugging it into the function. If this was a driving function, it would drive the robot at the power provided by the gamepad. There is a much better way to access the gamepad controls, but this will be covered in a later tutorial.
         doThisCoolThing(robot.gamepad1.left_stick_x);
     }
 
     @Override
-    public void stop() throws InterruptedException {
+    public void stop() {
 
     }
 
@@ -180,7 +180,7 @@ public class MyRobot extends Robot {
     }
 }
 ```
-Note that we haven't actually set the subsystem equal to anything yet, we are just telling the robot that it exists. Now, in the constructor, we have to actually create the subsystem.
+Note that we haven't actually set the subsystem equal to anything yet, we are just telling the robot that it exists. Now, in the constructor, we have to actually create the subsystem. Also note that the field is declared as public. This is so the internal robot class can access the subsystem to register it. Making the subsystem private or protected will cause an error to occur.
 ```java
 public class MyRobot extends Robot {
     public MySubSystem mySubSystem;
@@ -192,14 +192,14 @@ public class MyRobot extends Robot {
 ```
 Here we create a new instance of MySubSystem. This is what the "new" keyword does, it is telling the computer to create a new version of that subsystem. MySubSystem's constructor takes only one parameter, the robot using the subsystem (go look back at the code for MySubSystem to confirm this!). Because THIS robot is using the subsystem, not any random robot, we give MySubSystem the "this" keyword to tell it that MyRobot is the robot using it.
 
-Finally, we have to register the subsystem with the robot's internal wizardry. Note that this will be done automatically in future version. To do this, we just call ```putSubSystem```, which PUTS a SUBSYSTEM into the robot. It takes two parameters: a string which is the name of the subsystem, and the subsystem itself. The name is 100% useless, so don't worry about what you call it as long as two subsystems have different names.
+The subsystem will then be automatically registered with the robot's internal wizardry. If you want to disable the subsystem (possibly for debugging purposes), you can add @DisableSubSystem to make HAL skip over it.
 ```java
 public class MyRobot extends Robot {
-    public MySubSystem mySubSystem;
+    //This subsystem is now disabled    
+    public @DisableSubSystem MySubSystem mySubSystem;
     public MyRobot(OpMode opMode) {
         super(opMode);
         mySubSystem = new MySubSystem(this);
-        putSubSystem("Useless Name", mySubSystem);
     }
 }
 ```
@@ -253,6 +253,14 @@ public class MyHALTeleop extends BaseTeleop {
 ```
 MyRobot takes "this" as input because the program the robot will run is THIS program that the robot is currently in. We then return the robot from buildRobot(), giving it to the internal HAL code to get it to run all our programs.
 
+There is an alternative way, however, to build our robot for this program. Instead of overriding BuildRobot() and returning your robot, you can make a public variable for your robot and annotate it with @MainRobot, as shown below:
+```java
+public class MyHALTeleop extends BaseTeleop {
+    public @MainRobot MyRobot robot;
+}
+```
+This will automatically build the robot for you. Even though it looks like you never set robot to any value, it is being set to your auto-built robot behind the scenes. This method shortens the amount of code you have to write to build the robot, but provides less control over the robot creation process. Note that in this case robot HAS to be a public variable in order for the internal code to reach it. If you try to do both methods by overriding buildRobot and using the @MainRobot annotation, HAL will prioritize the buildRobot function.
+
 Finally, we have to add the finishing touch to our program, an @Teleop annotation. This tells the FTC app to put this program on the phone. It takes two parameters, a name and a group. **The name you put in the annotation is the name that shows up on the phone, not the class name!** If your program is missing, chances are you forgot to put the @Teleop annotation on top of the class. The group parameter is optional, and is used only for organizing your opmodes. You don't have to put it. Our program then becomes:
 ```java
 @Teleop(name = "MyHalTeleop", group = "Example Programs")
@@ -267,6 +275,14 @@ public class MyHALTeleop extends BaseTeleop {
     }
 }
 ```
+or
+```java
+@Teleop(name = "MyHalTeleop", group = "Example Programs")
+public class MyHALTeleop extends BaseTeleop {
+    public @MainRobot MyRobot robot;
+}
+```
+
 At this point, your teleop program is done. Forever. That's right, completely done. The init(), init_loop(), start(), handle(), and stop() methods in every subsystem will be run automatically, and so whenever you add another subsystem to your robot it will reflect that in your teleop program.
 
 ### Optional Methods
@@ -321,6 +337,38 @@ public class MyHALTeleop extends BaseTeleop {
     }
 }
 ```
+or
+```java
+@Teleop(name = "MyHalTeleop", group = "Example Programs")
+public class MyHALTeleop extends BaseTeleop {
+    public @MainRobot MyRobot robot;
+    
+    @Override
+    protected void onInit() {
+
+    }
+
+    @Override
+    protected void onInitLoop() {
+
+    }
+
+    @Override
+    protected void onStart() {
+        
+    }
+
+    @Override
+    protected void onUpdate() {
+       
+    }
+
+    @Override
+    protected void onStop() {
+
+    }
+}
+```
 ## Creating your First HAL Autonomous Program
 The process for making a HAL Autonomous program is very similar to that of a HAL Teleop program, but there are a few major differences.
 
@@ -330,18 +378,11 @@ public class MyHALAutonomous extends BaseAutonomous {
 
 }
 ```
-Second, it is required to override and use not just buildRobot(), but also another method called main().
+Second, it is required to override and use not just buildRobot() (or the @MainRobot annotation), but also another method called main().
 ```java
 public class MyHALAutonomous extends BaseAutonomous {
-
-    private MyRobot robot;
-    
-    @Override
-    public Robot buildRobot() {
-        robot = new MyRobot(this);
-        return robot;
-    }
-
+    public @MainRobot MyRobot robot;
+ 
     @Override
     public void main() {
         
@@ -354,14 +395,7 @@ Finally, because it is an autonomous program, it uses @Autonomous instead of @Te
 ```java
 @Autonomous(name = "MyHalAuto", group = "Example Programs")
 public class MyHALAutonomous extends BaseAutonomous {
-
-    private MyRobot robot;
-    
-    @Override
-    public Robot buildRobot() {
-        robot = new MyRobot(this);
-        return robot;
-    }
+    public @MainRobot MyRobot robot;
 
     @Override
     public void main() {
@@ -373,14 +407,7 @@ When programming an autonomous program, you use the robot to access your subsyst
 ```java
 @Autonomous(name = "MyHalAuto", group = "Example Programs")
 public class MyHALAutonomous extends BaseAutonomous {
-
-    private MyRobot robot;
-    
-    @Override
-    public Robot buildRobot() {
-        robot = new MyRobot(this);
-        return robot;
-    }
+    public @MainRobot MyRobot robot;
 
     @Override
     public void main() {
