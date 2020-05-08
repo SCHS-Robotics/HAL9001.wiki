@@ -192,7 +192,7 @@ public class MyRobot extends Robot {
 ```
 Here we create a new instance of MySubSystem. This is what the "new" keyword does, it is telling the computer to create a new version of that subsystem. MySubSystem's constructor takes only one parameter, the robot using the subsystem (go look back at the code for MySubSystem to confirm this!). Because THIS robot is using the subsystem, not any random robot, we give MySubSystem the "this" keyword to tell it that MyRobot is the robot using it.
 
-The subsystem will then be automatically registered with the robot's internal wizardry. If you want to disable the subsystem (possibly for debugging purposes), you can add @DisableSubSystem to make HAL skip over it.
+The subsystem will then be automatically registered with the robot's internal wizardry. If you want to disable the subsystem (possibly for debugging purposes), you can add `@DisableSubSystem` to make HAL skip over it.
 ```java
 public class MyRobot extends Robot {
     //This subsystem is now disabled    
@@ -253,15 +253,15 @@ public class MyHALTeleop extends BaseTeleop {
 ```
 MyRobot takes "this" as input because the program the robot will run is THIS program that the robot is currently in. We then return the robot from buildRobot(), giving it to the internal HAL code to get it to run all our programs.
 
-There is an alternative way, however, to build our robot for this program. Instead of overriding BuildRobot() and returning your robot, you can make a public variable for your robot and annotate it with @MainRobot, as shown below:
+There is an alternative way, however, to build our robot for this program. Instead of overriding BuildRobot() and returning your robot, you can make a public variable for your robot and annotate it with `@MainRobot`, as shown below:
 ```java
 public class MyHALTeleop extends BaseTeleop {
     public @MainRobot MyRobot robot;
 }
 ```
-This will automatically build the robot for you. Even though it looks like you never set robot to any value, it is being set to your auto-built robot behind the scenes. This method shortens the amount of code you have to write to build the robot, but provides less control over the robot creation process. Note that in this case robot HAS to be a public variable in order for the internal code to reach it. If you try to do both methods by overriding buildRobot and using the @MainRobot annotation, HAL will prioritize the buildRobot function.
+This will automatically build the robot for you. Even though it looks like you never set robot to any value, it is being set to your auto-built robot behind the scenes. This method shortens the amount of code you have to write to build the robot, but provides less control over the robot creation process. Note that in this case robot HAS to be a public variable in order for the internal code to reach it. If you try to do both methods by overriding buildRobot and using the `@MainRobot` annotation, HAL will prioritize the buildRobot function.
 
-Finally, we have to add the finishing touch to our program, an @Teleop annotation. This tells the FTC app to put this program on the phone. It takes two parameters, a name and a group. **The name you put in the annotation is the name that shows up on the phone, not the class name!** If your program is missing, chances are you forgot to put the @Teleop annotation on top of the class. The group parameter is optional, and is used only for organizing your opmodes. You don't have to put it. Our program then becomes:
+Finally, we have to add the finishing touch to our program, an `@Teleop` annotation. This tells the FTC app to put this program on the phone. It takes two parameters, a name and a group. **The name you put in the annotation is the name that shows up on the phone, not the class name!** If your program is missing, chances are you forgot to put the `@Teleop` annotation on top of the class. The group parameter is optional, and is used only for organizing your opmodes. You don't have to put it. Our program then becomes:
 ```java
 @Teleop(name = "MyHalTeleop", group = "Example Programs")
 public class MyHALTeleop extends BaseTeleop {
@@ -378,7 +378,7 @@ public class MyHALAutonomous extends BaseAutonomous {
 
 }
 ```
-Second, it is required to override and use not just buildRobot() (or the @MainRobot annotation), but also another method called main().
+Second, it is required to override and use not just buildRobot() (or the `@MainRobot` annotation), but also another method called main().
 ```java
 public class MyHALAutonomous extends BaseAutonomous {
     public @MainRobot MyRobot robot;
@@ -391,7 +391,7 @@ public class MyHALAutonomous extends BaseAutonomous {
 ```
 Autonomous programs run each subsystem's init(), init_loop(), start(), and stop() functions automatically, but runs whatever code happens to be in main() after you press start instead of handle(). Because of this, autonomous programs also do not have optional methods for onUpdate() and onStart(), as both of those methods involve code that runs during main().
 
-Finally, because it is an autonomous program, it uses @Autonomous instead of @Teleop as an annotation.
+Finally, because it is an autonomous program, it uses `@Autonomous` instead of `@Teleop` as an annotation.
 ```java
 @Autonomous(name = "MyHalAuto", group = "Example Programs")
 public class MyHALAutonomous extends BaseAutonomous {
